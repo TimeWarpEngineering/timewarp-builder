@@ -103,6 +103,13 @@ Expect: the build succeeds with 0 warnings and the test file passes 4/4.
 `grep SourceGenerators Directory.Packages.props` shows `1.0.0-beta.21`.
 `grep Nuru Directory.Packages.props` shows `4.0.0-beta.20` for both Nuru pins, and `./bin/dev --help` runs.
 
+### Review disposition
+
+- Rounds: 2. Roster: general. Effort: 1.
+- Final counts (round 2 ledger): bug 0 open, 1 fixed, 0 wontfix; suggestion 0; nit 0.
+- Disposition: clean. No wontfix. No escalation.
+- Paths: `review/review-framework.md`, `review/round-2/general.md`, `review/round-2/merged.md`, `review/disposition.md`.
+
 ## Session
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-12-07), filed from the jenzi session for Steven after the release-pending wave parked
@@ -110,6 +117,7 @@ Expect: the build succeeds with 0 warnings and the test file passes 4/4.
 - Review round 1: general (grok 4.7, print mode), effort 1, 2026-12-07. Open finding M1. Fix pass requested. Artifacts: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`.
 - Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7), session 96806b67-4904-4f6b-921e-308176f9862b, max-turns 80, artifacts general.md, merged.md — 2026-12-07T01:38:57Z
 - Implement oracle: implement-fix-2 by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 0629ced6-058a-46da-a56d-f188ef6a9d0d, max-turns 500, Done — 2026-12-07T01:40:22Z
+- Review round 2: general (grok 4.7, print mode), effort 1, 2026-12-07. M1 re-verified fixed. No new findings. Disposition clean. Artifacts: `review/round-2/general.md`, `review/round-2/merged.md`, `review/disposition.md`.
 
 ## Learnings
 
@@ -119,7 +127,7 @@ Misread: the goal restatement says the SourceGenerators bump is what makes `pack
 
 - Round 1: Blocked — open M1
 - Fix pass 2: M1 fixed — Nuru and Nuru.DevCli at 4.0.0-beta.20, dev CLI reads the renamed members
-
+- Round 2: Done
 ## Notes
 
 Other stale pins the audit names can be bumped in the same change when they build clean.
