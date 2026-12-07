@@ -71,10 +71,11 @@ task 021, which fixes the findings and removes them. The repo had no earlier sev
 any of the three rules. The same change bumps the other stale pins that build clean:
 `TimeWarp.Amuru` and `TimeWarp.Amuru.Tools` 3.0.0-beta.11 → 3.0.0-beta.12, `TimeWarp.Terminal`
 2.0.0-beta.3 → 2.0.0-beta.6, and `TimeWarp.Jaribu` 1.0.0-beta.18 → 1.0.0-beta.20.
-`TimeWarp.Nuru` and `TimeWarp.Nuru.DevCli` stay at 4.0.0-beta.18. At 4.0.0-beta.20 the dev CLI
-fails to compile: `tools/dev-cli/endpoints/workflow-command.release-publish.cs` uses
-`PackagesArtifactOutcome.Status` and `.Artifact`, and beta.20 no longer has them. That bump needs
-its own change. No source file changes for the three rules.
+The fix pass for review round 1 (M1) also bumps `TimeWarp.Nuru` and `TimeWarp.Nuru.DevCli`
+4.0.0-beta.18 → 4.0.0-beta.20, so every TimeWarp pin matches the newest nuget.org release. Nuru
+beta.20 renames the `PackagesArtifactOutcome` members `Status` → `PackagesArtifactStatus` and
+`Artifact` → `RunArtifact`, so `tools/dev-cli/endpoints/workflow-command.release-publish.cs`
+now reads the new names. The compile reported no other call sites. No source file changes for the three rules.
 
 ### Gates
 
@@ -87,6 +88,10 @@ its own change. No source file changes for the three rules.
   - `tests/scope-extensions.apply.cs`: 3/3 passed
   - `tests/scope-extensions.let.cs`: 4/4 passed
   - `tests/scope-extensions.run.cs`: 3/3 passed
+- Fix pass (review round 1, M1):
+  - `dotnet run --file tools/dev-cli/dev.cs -- self-install` (Nuru 4.0.0-beta.20, dev CLI source edited): installed, compiled with no other errors
+  - `./bin/dev build`: succeeded, 0 warnings, 0 errors
+  - No test file covers the dev CLI (`WorkflowCommand`, `CiRunPromotion` appear in no test), and the library tests do not reference Nuru, so no test file was rerun
 - `./bin/dev deps check`: not run, because this dev CLI has no `deps` command
 - `ganda repo audit`: left to the host audit step
 
@@ -96,11 +101,23 @@ Smoke: `./bin/dev build`, then `dotnet run --file tests/scope-extensions.let.cs`
 Expect: the build succeeds with 0 warnings and the test file passes 4/4.
 `grep TWA00 .editorconfig` shows the three `none` lines, each naming task 021.
 `grep SourceGenerators Directory.Packages.props` shows `1.0.0-beta.21`.
+`grep Nuru Directory.Packages.props` shows `4.0.0-beta.20` for both Nuru pins, and `./bin/dev --help` runs.
 
 ## Session
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-12-07), filed from the jenzi session for Steven after the release-pending wave parked
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session b5e1af82-cf70-4209-bc85-077f4a4c0463, max-turns 500, Done — 2026-12-07T01:32:07Z
+- Review round 1: general (grok 4.7, print mode), effort 1, 2026-12-07. Open finding M1. Fix pass requested. Artifacts: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`.
+- Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7), session 96806b67-4904-4f6b-921e-308176f9862b, max-turns 80, artifacts general.md, merged.md — 2026-12-07T01:38:57Z
+
+## Learnings
+
+Misread: the goal restatement says the SourceGenerators bump is what makes `package-pin-currency` stop failing, and its acceptance line bumps other stale pins only when they build with no source edits. The task checklist still requires `ganda repo audit` to pass with `package-pin-currency` green. The Notes line allows an extra pin bump when that pin builds clean. It does not drop the checklist item for a dev-only pin whose newest release needs a local property rename. The implementation followed the restatement and left `TimeWarp.Nuru` and `TimeWarp.Nuru.DevCli` at `4.0.0-beta.18`. See review round 1, M1.
+
+## Review
+
+- Round 1: Blocked — open M1
+- Fix pass 2: M1 fixed — Nuru and Nuru.DevCli at 4.0.0-beta.20, dev CLI reads the renamed members
 
 ## Notes
 
