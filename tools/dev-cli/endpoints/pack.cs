@@ -1,17 +1,9 @@
-// ═══════════════════════════════════════════════════════════════════════════════
-// PACK COMMAND
-// ═══════════════════════════════════════════════════════════════════════════════
-// Creates NuGet packages for the TimeWarp.Builder library.
-
 #region Purpose
 // 'dev pack' endpoint: packs TimeWarp.Builder into artifacts/packages.
 #endregion
 
 namespace DevCli.Commands;
 
-/// <summary>
-/// Create NuGet packages for TimeWarp.Builder.
-/// </summary>
 [NuruRoute("pack", Description = "Create NuGet packages")]
 internal sealed class PackCommand : ICommand<Unit>
 {
@@ -64,7 +56,6 @@ internal sealed class PackCommand : ICommand<Unit>
         return Unit.Value;
       }
 
-      // List produced packages
       string[] packages = Directory.GetFiles(outputPath, "*.nupkg");
       Terminal.WriteLine("\n✅ Pack completed successfully!");
       Terminal.WriteLine($"Packages in {outputPath}:");

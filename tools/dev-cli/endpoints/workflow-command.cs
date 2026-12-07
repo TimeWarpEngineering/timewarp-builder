@@ -15,13 +15,13 @@
 // Release: tag-gate -> check-version -> locate-run -> download-artifact -> verify -> push.
 // Release promotes the CI artifact and does not rebuild. The only push is nuget.org,
 // with --api-key set to the short-lived nuget/login key.
-// workflow_dispatch without --mode stays merge and does not publish. dev release
+// workflow_dispatch without --ciMode stays merge and does not publish. dev release
 // remains the human tag + GitHub Release cut; this command is what Actions calls.
 #endregion
 
 namespace DevCli.Commands;
 
-[NuruRoute("workflow", Description = "Execute full CI/CD pipeline (mode-aware)")]
+[NuruRoute("workflow", Description = "Execute full CI/CD pipeline (ciMode-aware)")]
 internal sealed partial class WorkflowCommand : ICommand<Unit>
 {
   internal const string NuGetOrgSource = "https://api.nuget.org/v3/index.json";
@@ -38,7 +38,7 @@ internal sealed partial class WorkflowCommand : ICommand<Unit>
     private readonly NuGetVersionService NuGetVersionService;
     private readonly IRepoConfigService RepoConfigService;
     private readonly IPackableProjectService PackableProjectService;
-    private CancellationToken Ct;
+    private CancellationToken CancellationToken;
     private string? ApiKey;
     private string RepoRoot = null!;
     private string DevBin = null!;
@@ -61,18 +61,18 @@ internal sealed partial class WorkflowCommand : ICommand<Unit>
     {
       ArgumentNullException.ThrowIfNull(command);
 
-      Ct = cancellationToken;
+      CancellationToken = cancellationToken;
       ApiKey = command.ApiKey;
 
       string? eventName = Environment.GetEnvironmentVariable("GITHUB_EVENT_NAME");
-      CiMode mode;
+      CiMode ciMode;
       try
       {
-        mode = CiModeDetector.DetermineMode(command.Mode, eventName);
+        ciMode = CiModeDetector.DetermineMode(command.Mode, eventName);
       }
-      catch (ArgumentException exception)
+      catch (ArgumentException argumentException)
       {
-        Terminal.WriteErrorLine(exception.Message);
+        Terminal.WriteErrorLine(argumentException.Message);
         Environment.ExitCode = 1;
         return Unit.Value;
       }
@@ -80,12 +80,12 @@ internal sealed partial class WorkflowCommand : ICommand<Unit>
       if (string.IsNullOrEmpty(command.Mode))
       {
         string displayEventName = eventName ?? "(not set)";
-        Terminal.WriteLine($"Detected GITHUB_EVENT_NAME: {displayEventName} -> Mode: {mode}");
+        Terminal.WriteLine($"Detected GITHUB_EVENT_NAME: {displayEventName} -> Mode: {ciMode}");
       }
 
-      Terminal.WriteLine($"\nCI/CD Pipeline — Mode: {mode}\n");
+      Terminal.WriteLine($"\nCI/CD Pipeline — Mode: {ciMode}\n");
 
-      if (mode == CiMode.Release)
+      if (ciMode == CiMode.Release)
       {
         await RunReleaseAsync();
       }
@@ -106,9 +106,9 @@ internal sealed partial class WorkflowCommand : ICommand<Unit>
         return;
       }
 
-      PullRequestBuildDecision decision = await PullRequestBuildClassifier.DecideAsync(RepoRoot, Ct);
-      Terminal.WriteLine(decision.Message);
-      if (!decision.RequiresBuild)
+      PullRequestBuildDecision pullRequestBuildDecision = await PullRequestBuildClassifier.DecideAsync(RepoRoot, CancellationToken);
+      Terminal.WriteLine(pullRequestBuildDecision.Message);
+      if (!pullRequestBuildDecision.RequiresBuild)
       {
         return;
       }
@@ -166,7 +166,7 @@ internal sealed partial class WorkflowCommand : ICommand<Unit>
         .WithArguments("self-install")
         .WithWorkingDirectory(RepoRoot)
         .WithNoValidation()
-        .RunAsync(Ct);
+        .RunAsync(CancellationToken);
 
       if (exitCode != 0)
       {
@@ -184,7 +184,7 @@ internal sealed partial class WorkflowCommand : ICommand<Unit>
         .WithArguments([subcommand, .. extraArguments])
         .WithWorkingDirectory(RepoRoot)
         .WithNoValidation()
-        .RunAsync(Ct);
+        .RunAsync(CancellationToken);
 
       if (exitCode != 0)
       {

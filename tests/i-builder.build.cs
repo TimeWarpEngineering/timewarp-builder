@@ -4,6 +4,11 @@
 // Tests for IBuilder<TBuilt>: standalone builders produce their configured object via Build().
 #endregion
 
+#region Design
+// The covariance test relies on IBuilder<out TBuilt>: a Widget builder is usable where an
+// object builder is expected.
+#endregion
+
 #if !JARIBU_MULTI
 return await RunAllTests();
 #endif
@@ -30,7 +35,6 @@ namespace IBuilder_
 
     public static async Task CovariantTBuilt_Should_AssignToBaseTypedInterface()
     {
-      // IBuilder<out TBuilt> covariance: a Widget builder is usable where an object builder is expected
       IBuilder<object> builder = new WidgetBuilder().WithName("gizmo");
 
       builder.Build().ShouldBeOfType<Widget>();
@@ -39,13 +43,13 @@ namespace IBuilder_
 
     public static async Task RepeatedBuild_Should_ProduceIndependentObjects()
     {
-      WidgetBuilder builder = new WidgetBuilder().WithName("gizmo");
+      WidgetBuilder widgetBuilder = new WidgetBuilder().WithName("gizmo");
 
-      Widget first = builder.Build();
-      Widget second = builder.Build();
+      Widget firstWidget = widgetBuilder.Build();
+      Widget secondWidget = widgetBuilder.Build();
 
-      first.ShouldNotBeSameAs(second);
-      first.ShouldBe(second);
+      firstWidget.ShouldNotBeSameAs(secondWidget);
+      firstWidget.ShouldBe(secondWidget);
       await Task.CompletedTask;
     }
   }
