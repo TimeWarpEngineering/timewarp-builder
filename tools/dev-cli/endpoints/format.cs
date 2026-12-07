@@ -1,17 +1,9 @@
-// ═══════════════════════════════════════════════════════════════════════════════
-// FORMAT COMMAND
-// ═══════════════════════════════════════════════════════════════════════════════
-// Check or fix code formatting using dotnet format.
-
 #region Purpose
 // 'dev format' endpoint: checks or fixes code style via dotnet format.
 #endregion
 
 namespace DevCli.Commands;
 
-/// <summary>
-/// Check or fix code formatting.
-/// </summary>
 [NuruRoute("format", Description = "Check or fix code formatting")]
 internal sealed class FormatCommand : ICommand<Unit>
 {
@@ -48,16 +40,16 @@ internal sealed class FormatCommand : ICommand<Unit>
 
       Terminal.WriteLine(command.Fix ? "Fixing code formatting..." : "Checking code formatting...");
 
-      DotNetFormatBuilder formatBuilder = DotNet.Format(solutionPath)
+      DotNetFormatBuilder dotNetFormatBuilder = DotNet.Format(solutionPath)
         .WithSeverity("warn")
         .WithNoValidation();
 
       if (!command.Fix)
       {
-        formatBuilder = formatBuilder.WithVerifyNoChanges();
+        dotNetFormatBuilder = dotNetFormatBuilder.WithVerifyNoChanges();
       }
 
-      int exitCode = await formatBuilder.RunAsync();
+      int exitCode = await dotNetFormatBuilder.RunAsync();
 
       if (exitCode != 0)
       {

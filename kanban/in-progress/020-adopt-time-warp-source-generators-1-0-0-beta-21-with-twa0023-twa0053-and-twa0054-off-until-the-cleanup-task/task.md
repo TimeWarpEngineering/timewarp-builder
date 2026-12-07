@@ -56,12 +56,20 @@ Acceptance:
 - `./bin/dev build` passes and the existing tests pass with no source edits for these rules.
 - Other stale TimeWarp pins are bumped too when they build clean.
 
+Audit fix pass (host audit, `analyzer-suppressions`): the three `none` lines are suppressions
+above `.timewarp/suppression-baseline.json`, and the host audit fails them. This pass must not
+add any other suppression (pragma, SuppressMessage, NoWarn, WarningsNotAsErrors, editorconfig
+downgrade). So it removes the three lines and fixes what TWA0023, TWA0053 and TWA0054 report in
+the library, the six test runfiles and the dev CLI. The build, the dev CLI compile and all six
+test files must pass at the rules' default severity.
+
 ## Checklist
 
 - [x] `TimeWarp.SourceGenerators` is pinned at 1.0.0-beta.21 or later
 - [x] `.editorconfig` has the three `none` lines, each naming task 021
 - [x] `./bin/dev build` and the tests pass with no source changes for these three rules
 - [ ] `ganda repo audit` passes, with `package-pin-currency` green
+- [x] Audit fix pass: the three `none` lines are gone and the repo builds clean under TWA0023, TWA0053 and TWA0054
 
 ## Results
 
@@ -75,7 +83,22 @@ The fix pass for review round 1 (M1) also bumps `TimeWarp.Nuru` and `TimeWarp.Nu
 4.0.0-beta.18 → 4.0.0-beta.20, so every TimeWarp pin matches the newest nuget.org release. Nuru
 beta.20 renames the `PackagesArtifactOutcome` members `Status` → `PackagesArtifactStatus` and
 `Artifact` → `RunArtifact`, so `tools/dev-cli/endpoints/workflow-command.release-publish.cs`
-now reads the new names. The compile reported no other call sites. No source file changes for the three rules.
+now reads the new names. The compile reported no other call sites.
+
+The host audit then failed `analyzer-suppressions`: the three `none` lines in `.editorconfig`
+were suppressions above the baseline. The audit fix pass removes them and fixes the findings, so
+this change also does what task 021 planned. TWA0053 counts XML doc comments, and its
+`allowed_prefixes` key only covers `//` comments, so the library's public `///` docs could not
+stay. A NoWarn for CS1591 would be a new suppression, so the library project sets
+`GenerateDocumentationFile` to false instead (CS1591 then does not apply, and no XML doc file
+ships in the package). The doc text that said something the code does not (the covariance
+examples, what each scope function does, which delegates throw) moved into each file's Design
+region. Comment banners and `///` summaries in the dev CLI and inline test comments were deleted
+or moved into Design regions. TWA0023 renamed locals, a private field (`Ct` →
+`CancellationToken`) and private record properties (`Status` → `TagPinStatus`,
+`AncestorCheckStatus`, `LocateRunStatus`, `DownloadArtifactStatus`; `Run` → `CiRunSummary`) in
+the dev CLI, plus locals in three test files. No public API name changed in the shipped
+`TimeWarp.Builder` package. TWA0054 reported nothing.
 
 ### Gates
 
@@ -92,6 +115,16 @@ now reads the new names. The compile reported no other call sites. No source fil
   - `dotnet run --file tools/dev-cli/dev.cs -- self-install` (Nuru 4.0.0-beta.20, dev CLI source edited): installed, compiled with no other errors
   - `./bin/dev build`: succeeded, 0 warnings, 0 errors
   - No test file covers the dev CLI (`WorkflowCommand`, `CiRunPromotion` appear in no test), and the library tests do not reference Nuru, so no test file was rerun
+- Audit fix pass (`analyzer-suppressions`):
+  - `dotnet run --file tools/dev-cli/dev.cs -- self-install` (dev CLI source edited): installed, no TWA0023/TWA0053/TWA0054 errors
+  - `./bin/dev build`: succeeded, 0 warnings, 0 errors
+  - Each runfile ran alone with `dotnet run --file`, one after another (three of them with `--no-cache` so the `.editorconfig` change was compiled in):
+    - `tests/i-builder.build.cs`: 3/3 passed
+    - `tests/i-nested-builder.done.cs`: 4/4 passed
+    - `tests/scope-extensions.also.cs`: 4/4 passed
+    - `tests/scope-extensions.apply.cs`: 3/3 passed
+    - `tests/scope-extensions.let.cs`: 4/4 passed
+    - `tests/scope-extensions.run.cs`: 3/3 passed
 - `./bin/dev deps check`: not run, because this dev CLI has no `deps` command
 - `ganda repo audit`: left to the host audit step
 
@@ -99,7 +132,8 @@ now reads the new names. The compile reported no other call sites. No source fil
 
 Smoke: `./bin/dev build`, then `dotnet run --file tests/scope-extensions.let.cs`.
 Expect: the build succeeds with 0 warnings and the test file passes 4/4.
-`grep TWA00 .editorconfig` shows the three `none` lines, each naming task 021.
+`grep TWA00 .editorconfig` shows no TWA0023, TWA0053 or TWA0054 line.
+`grep -rn '///' source/` prints nothing, and `source/timewarp-builder/timewarp-builder.csproj` sets `GenerateDocumentationFile` to false.
 `grep SourceGenerators Directory.Packages.props` shows `1.0.0-beta.21`.
 `grep Nuru Directory.Packages.props` shows `4.0.0-beta.20` for both Nuru pins, and `./bin/dev --help` runs.
 
@@ -128,6 +162,8 @@ Misread: the goal restatement says the SourceGenerators bump is what makes `pack
 - Round 1: Blocked — open M1
 - Fix pass 2: M1 fixed — Nuru and Nuru.DevCli at 4.0.0-beta.20, dev CLI reads the renamed members
 - Round 2: Done
+- Audit fix pass (`analyzer-suppressions`): the three `none` lines removed and the findings fixed. Task 021's work is done here; close 021 or narrow it to what is left.
+
 ## Notes
 
 Other stale pins the audit names can be bumped in the same change when they build clean.

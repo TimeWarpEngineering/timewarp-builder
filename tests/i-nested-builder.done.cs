@@ -5,6 +5,13 @@
 // parent, and return the parent via Done() for continued fluent chaining.
 #endregion
 
+#region Design
+// The covariance test relies on INestedBuilder<out TParent>: a RobotBuilder-parented nested
+// builder is usable where an object-parented one is expected.
+// NestedArmBuilder mirrors TimeWarp.Nuru's NestedCompiledRouteBuilder<TParent>: it wraps the
+// child state, and Done() builds the child, hands it to the parent, and returns the parent.
+#endregion
+
 #if !JARIBU_MULTI
 return await RunAllTests();
 #endif
@@ -19,11 +26,11 @@ namespace INestedBuilder_
 
     public static async Task NestedBuilder_Should_ReturnParentInstance()
     {
-      RobotBuilder parent = new();
+      RobotBuilder parentRobotBuilder = new();
 
-      RobotBuilder returned = parent.AddArm(arm => arm.WithLength(2).Done());
+      RobotBuilder returnedRobotBuilder = parentRobotBuilder.AddArm(arm => arm.WithLength(2).Done());
 
-      returned.ShouldBeSameAs(parent);
+      returnedRobotBuilder.ShouldBeSameAs(parentRobotBuilder);
       await Task.CompletedTask;
     }
 
@@ -42,12 +49,10 @@ namespace INestedBuilder_
 
     public static async Task CovariantTParent_Should_AssignToBaseTypedInterface()
     {
-      // INestedBuilder<out TParent> covariance: a RobotBuilder-parented nested builder is
-      // usable where an object-parented one is expected
-      RobotBuilder parent = new();
-      INestedBuilder<object> nested = new NestedArmBuilder<RobotBuilder>(parent, _ => { });
+      RobotBuilder parentRobotBuilder = new();
+      INestedBuilder<object> objectNestedBuilder = new NestedArmBuilder<RobotBuilder>(parentRobotBuilder, _ => { });
 
-      nested.Done().ShouldBeSameAs(parent);
+      objectNestedBuilder.Done().ShouldBeSameAs(parentRobotBuilder);
       await Task.CompletedTask;
     }
 
@@ -71,8 +76,6 @@ namespace INestedBuilder_
 
   internal sealed record Robot(IReadOnlyList<Arm> Arms);
 
-  // Mirrors the pattern used by TimeWarp.Nuru's NestedCompiledRouteBuilder<TParent>:
-  // wraps the child state, and Done() = build child + hand to parent + return parent.
   internal sealed class NestedArmBuilder<TParent> : INestedBuilder<TParent> where TParent : class
   {
     private readonly TParent Parent;

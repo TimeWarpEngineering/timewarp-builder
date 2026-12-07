@@ -1,8 +1,3 @@
-// ═══════════════════════════════════════════════════════════════════════════════
-// TEST COMMAND
-// ═══════════════════════════════════════════════════════════════════════════════
-// Runs the test suite for TimeWarp.Builder.
-
 #region Purpose
 // 'dev test' endpoint: runs each Jaribu test runfile under tests/, skipping gracefully when none exist.
 #endregion
@@ -17,9 +12,6 @@
 
 namespace DevCli.Commands;
 
-/// <summary>
-/// Run the TimeWarp.Builder test suite.
-/// </summary>
 [NuruRoute("test", Description = "Run the test suite")]
 internal sealed class TestCommand : ICommand<Unit>
 {
@@ -111,16 +103,16 @@ internal sealed class TestCommand : ICommand<Unit>
 
     private static Task<int> RunWithCoverageAsync(string repoRoot, string coverageDirectory, string testFile, string? filter)
     {
-      DotNetToolBuilder toolBuilder = DotNet.Tool()
+      DotNetToolBuilder dotNetToolBuilder = DotNet.Tool()
         .WithWorkingDirectory(repoRoot)
         .WithNoValidation();
 
       if (filter is not null)
       {
-        toolBuilder = toolBuilder.WithEnvironmentVariable("JARIBU_FILTER_TAG", filter);
+        dotNetToolBuilder = dotNetToolBuilder.WithEnvironmentVariable("JARIBU_FILTER_TAG", filter);
       }
 
-      return toolBuilder
+      return dotNetToolBuilder
         .Run("dotnet-coverage")
         .WithArguments(
           "collect",
@@ -132,16 +124,16 @@ internal sealed class TestCommand : ICommand<Unit>
 
     private static Task<int> RunTestFileAsync(string testFile, string? filter)
     {
-      DotNetRunBuilder runBuilder = DotNet.Run()
+      DotNetRunBuilder dotNetRunBuilder = DotNet.Run()
         .WithFile(testFile)
         .WithNoValidation();
 
       if (filter is not null)
       {
-        runBuilder = runBuilder.WithEnvironmentVariable("JARIBU_FILTER_TAG", filter);
+        dotNetRunBuilder = dotNetRunBuilder.WithEnvironmentVariable("JARIBU_FILTER_TAG", filter);
       }
 
-      return runBuilder.RunAsync();
+      return dotNetRunBuilder.RunAsync();
     }
   }
 }

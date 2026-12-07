@@ -1,17 +1,9 @@
-// ═══════════════════════════════════════════════════════════════════════════════
-// BUILD COMMAND
-// ═══════════════════════════════════════════════════════════════════════════════
-// Builds the TimeWarp.Builder library.
-
 #region Purpose
 // 'dev build' endpoint: compiles source/timewarp-builder via dotnet build.
 #endregion
 
 namespace DevCli.Commands;
 
-/// <summary>
-/// Build the TimeWarp.Builder library.
-/// </summary>
 [NuruRoute("build", Description = "Build the TimeWarp.Builder library")]
 internal sealed class BuildCommand : ICommand<Unit>
 {

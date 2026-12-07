@@ -18,12 +18,12 @@ namespace ScopeExtensions_
 
     public static async Task MutableObject_Should_ConfigureAndReturnSameInstance()
     {
-      Options subject = new();
+      Options subjectOptions = new();
 
-      Options result = subject.Apply(options => options.Name = "configured");
+      Options resultOptions = subjectOptions.Apply(options => options.Name = "configured");
 
-      result.ShouldBeSameAs(subject);
-      subject.Name.ShouldBe("configured");
+      resultOptions.ShouldBeSameAs(subjectOptions);
+      subjectOptions.Name.ShouldBe("configured");
       await Task.CompletedTask;
     }
 
@@ -31,12 +31,12 @@ namespace ScopeExtensions_
     {
       List<string> log = [];
 
-      Options result = new Options()
+      Options resultOptions = new Options()
         .Apply(options => options.Name = "first")
         .Also(options => log.Add(options.Name))
         .Apply(options => options.Name = "second");
 
-      result.Name.ShouldBe("second");
+      resultOptions.Name.ShouldBe("second");
       log.ShouldBe(new[] { "first" });
       await Task.CompletedTask;
     }

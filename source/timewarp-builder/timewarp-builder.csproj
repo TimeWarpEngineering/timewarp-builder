@@ -10,6 +10,11 @@
     <IsAotCompatible>true</IsAotCompatible>
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
+
+    <!-- No XML doc file: TWA0053 keeps comments in the Purpose, Design, and Open Questions
+         regions, so public members carry no /// docs and CS1591 must not apply. Overrides
+         the root GenerateDocumentationFile setting. -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>

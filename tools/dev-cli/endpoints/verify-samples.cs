@@ -1,17 +1,9 @@
-// ═══════════════════════════════════════════════════════════════════════════════
-// VERIFY-SAMPLES COMMAND
-// ═══════════════════════════════════════════════════════════════════════════════
-// Verifies that all code samples in the repository compile.
-
 #region Purpose
 // 'dev verify-samples' endpoint: builds each sample to verify it compiles, skipping gracefully when samples/ is absent.
 #endregion
 
 namespace DevCli.Commands;
 
-/// <summary>
-/// Verify code samples compile.
-/// </summary>
 [NuruRoute("verify-samples", Description = "Verify code samples compile")]
 internal sealed class VerifySamplesCommand : ICommand<Unit>
 {
