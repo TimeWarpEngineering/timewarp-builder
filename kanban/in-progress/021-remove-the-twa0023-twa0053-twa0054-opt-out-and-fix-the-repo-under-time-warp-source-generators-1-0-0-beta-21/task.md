@@ -38,20 +38,80 @@ All six are dev-only (`PrivateAssets=all` in `Directory.Build.props`, or `tools/
 TimeWarp.SourceGenerators moves to beta.22, so the three rules are fixed under beta.22, not
 beta.21. Fix what any rule new in beta.22 reports as well, and list it in `## Results`.
 
+## Goal (implementer restatement)
+
+Task 020 already deleted the three `.editorconfig` lines that turned TWA0023, TWA0053, and
+TWA0054 off, and it cleaned the findings those rules reported under SourceGenerators
+1.0.0-beta.21. This task still has to move the repo onto the six newer packages named in the
+description, then prove the build stays clean with those three rules at their default
+severity under SourceGenerators 1.0.0-beta.22. Anything beta.22 reports that beta.21 did not
+gets fixed in the same pass and named in Results.
+
+The shipped library keeps the choice task 020 made: no XML documentation file, so CS1591
+does not apply and TWA0053 does not have to accept `///` comments. Public names in
+`TimeWarp.Builder` stay as they are unless a rule forces a rename, and any such rename is
+listed.
+
+Done when the three opt-out lines are still absent, the six pins match the table,
+`ganda nuget outdated` no longer lists them, and `./bin/dev build` succeeds with the three
+rules on. The host audit step owns `ganda repo audit`.
+
 ## Depends on
 
 - 020
 
 ## Checklist
 
-- [ ] The three `dotnet_diagnostic.TWA00xx.severity = none` lines that name this task are gone from `.editorconfig`
-- [ ] The build is clean under TWA0023, TWA0053 and TWA0054 at their default severity
-- [ ] The CS1591 choice for shipped projects is made and recorded in `## Results`
-- [ ] No public API name changes in a shipped package, or each one is listed in `## Results`
-- [ ] The six package updates in the table are applied and `ganda nuget outdated` reports none of them
+- [x] The three `dotnet_diagnostic.TWA00xx.severity = none` lines that name this task are gone from `.editorconfig`
+- [x] The build is clean under TWA0023, TWA0053 and TWA0054 at their default severity
+- [x] The CS1591 choice for shipped projects is made and recorded in `## Results`
+- [x] No public API name changes in a shipped package, or each one is listed in `## Results`
+- [x] The six package updates in the table are applied and `ganda nuget outdated` reports none of them
 - [ ] `ganda repo audit` passes
+
+## Results
+
+Moves the six dev-only pins onto the versions that were outdated on 2026-12-09:
+TimeWarp.SourceGenerators 1.0.0-beta.22, TimeWarp.Build.Tasks 2.0.1-beta.3, TimeWarp.Nuru
+and TimeWarp.Nuru.DevCli 4.0.0-beta.21, TimeWarp.Terminal 2.0.0-beta.7, and
+Microsoft.CodeAnalysis.NetAnalyzers 11.0.101. Task 020 already removed the TWA0023, TWA0053,
+and TWA0054 opt-outs and fixed those findings, so this change does not edit product source.
+`.editorconfig` has no severity line for any of the three. SourceGenerators 1.0.0-beta.22
+is a dependency refresh and adds no analyzer rule; the build and the test runfiles reported
+no new diagnostic, including TWA0055, which has been on since beta.19 and finds nothing here
+because the repo has no `override` methods.
+
+The shipped library keeps `GenerateDocumentationFile` false
+(`source/timewarp-builder/timewarp-builder.csproj`). That is the same outcome as silencing
+CS1591 in timewarp-architecture and timewarp-terminal: public members do not need XML docs,
+so TWA0053 never sees a `///` comment. A CS1591 `NoWarn` on that project would be a new
+suppression, so the documentation file stays off instead. The root
+`GenerateDocumentationFile` setting stays true; only the packable library overrides it.
+Tests and the dev CLI already list CS1591 in `NoWarn`. They are not the shipped package.
+No public API name in `TimeWarp.Builder` changed.
+
+### How to validate
+
+Smoke: `./bin/dev build`, then `dotnet run --file tests/scope-extensions.let.cs`.
+Expect: the build succeeds with 0 warnings and the test file passes 4/4.
+`rg 'TWA0023|TWA0053|TWA0054' .editorconfig` prints nothing.
+`Directory.Packages.props` shows the six versions in the task table.
+`source/timewarp-builder/timewarp-builder.csproj` sets `GenerateDocumentationFile` to false.
+
+- `./bin/dev build`: succeeded, 0 warnings, 0 errors
+- `dotnet run --file tests/i-builder.build.cs`: 3/3 passed (this dev CLI's `test` command takes no file argument, so each runfile ran alone)
+- `dotnet run --file tests/i-nested-builder.done.cs`: 4/4 passed
+- `dotnet run --file tests/scope-extensions.also.cs`: 4/4 passed
+- `dotnet run --file tests/scope-extensions.apply.cs`: 3/3 passed
+- `dotnet run --file tests/scope-extensions.let.cs`: 4/4 passed
+- `dotnet run --file tests/scope-extensions.run.cs`: 3/3 passed
+- `./bin/dev deps check`: not run, because this dev CLI has no `deps` command
+- `dotnet run --file tools/dev-cli/dev.cs -- --help`: exit 0 (the Nuru, Nuru.DevCli, and Terminal pins compile the dev CLI)
+- `ganda nuget outdated`: all 15 pins up to date; none of the six remain outdated
+- `ganda repo audit`: left to the host audit step
 
 ## Session
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-12-07), filed from the jenzi session for Steven
 - Spec edit: f95d0ec1-6fb6-4cac-9584-da7719ce2bad (2026-12-09), package updates rolled in, Steven "roll in the updates into same task"
+- Implementation: task-work implementer (2026-12-09), six pins and a clean build under SourceGenerators beta.22
