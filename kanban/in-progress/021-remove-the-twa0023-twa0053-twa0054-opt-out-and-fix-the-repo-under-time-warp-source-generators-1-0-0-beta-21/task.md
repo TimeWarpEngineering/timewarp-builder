@@ -115,3 +115,4 @@ Expect: the build succeeds with 0 warnings and the test file passes 4/4.
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-12-07), filed from the jenzi session for Steven
 - Spec edit: f95d0ec1-6fb6-4cac-9584-da7719ce2bad (2026-12-09), package updates rolled in, Steven "roll in the updates into same task"
 - Implementation: task-work implementer (2026-12-09), six pins and a clean build under SourceGenerators beta.22
+- Implement oracle: implemented by implementer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a25913-b8dc-7592-92f9-5a8449c47de4, max-turns 500, Done — 2026-12-09T04:39:32Z
