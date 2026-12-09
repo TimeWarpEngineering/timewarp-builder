@@ -110,9 +110,29 @@ Expect: the build succeeds with 0 warnings and the test file passes 4/4.
 - `ganda nuget outdated`: all 15 pins up to date; none of the six remain outdated
 - `ganda repo audit`: left to the host audit step
 
+### Review
+
+- Rounds: 1, effort 1, roster `general`
+- Final counts: bug 0, suggestion 0, nit 0 (0 open, 0 fixed, 0 wontfix)
+- Disposition: `clean`
+- Files: `review/review-framework.md`, `review/round-1/general.md`, `review/round-1/merged.md`, `review/disposition.md`
+
+## Learnings
+
+- The description says this task removes the three `.editorconfig` opt-out lines, but task 020
+  (master commit `ee2e2c7`) had already removed them and fixed the findings before this task
+  started. The implementer restatement says so correctly; this is not a misread. The
+  description was written before 020 landed, so it was out of date.
+
 ## Session
 
 - Created: 0419ac41-8a5e-4219-b5dc-413ae12783ef (2026-12-07), filed from the jenzi session for Steven
 - Spec edit: f95d0ec1-6fb6-4cac-9584-da7719ce2bad (2026-12-09), package updates rolled in, Steven "roll in the updates into same task"
 - Implementation: task-work implementer (2026-12-09), six pins and a clean build under SourceGenerators beta.22
 - Implement oracle: implemented by implementer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a25913-b8dc-7592-92f9-5a8449c47de4, max-turns 500, Done — 2026-12-09T04:39:32Z
+- Review oracle: Claude Opus 5.5 (claude-opus-5-5), effort 1, general reviewer, 1 round, disposition clean — 2026-12-09
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 3741909e-076a-4dac-a644-bd84165499d6, max-turns 80, artifacts general.md, merged.md, disposition.md — 2026-12-09T04:40:27Z
+
+## Review
+
+- Round 1: Done
