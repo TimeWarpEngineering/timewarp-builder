@@ -38,3 +38,7 @@ Bumps the dev-only TimeWarp.Nuru and TimeWarp.Nuru.DevCli pins from 4.0.0-beta.2
 
 - Smoke: `dotnet run --file tools/dev-cli/dev.cs -- self-install`, then `./bin/dev build`, then `dotnet run --file tests/i-builder.build.cs`.
 - Expect: self-install publishes with no NU1605 and no warnings; the build reports 0 warnings and 0 errors; the test file reports 3 passed. `grep -E 'Nuru|Amuru|Terminal|Jaribu' Directory.Packages.props` shows Nuru/DevCli 4.0.0-beta.26, Amuru/Amuru.Tools 3.0.0-beta.15, Terminal 2.0.0-beta.8, Jaribu 1.0.0-beta.23. CI runs the full test suite.
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 10afd4c9-fe71-42b9-ab0b-5c4ef8659ba0, max-turns 500, Done — 2026-12-20T15:12:34Z
