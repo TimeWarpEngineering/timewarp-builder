@@ -10,6 +10,10 @@
 - For each new diagnostic id run `ganda repo fix <ID> --dry-run`; when it applies a shipped code fix run `ganda repo fix <ID>` and commit that diff; hand-fix ids with no code fix and leftover sites (hand-fix text-deleting ids such as TWA0053).
 - Edit Directory.Packages.props in this repo only.
 
+## Review
+
+- Round 1: Done
+
 ## Notes
 
 - Bumping Nuru to 4.0.0-beta.26 alone failed restore of the dev CLI with NU1605 (package downgrade): Nuru 4.0.0-beta.26 depends on TimeWarp.Amuru >= 3.0.0-beta.15 and TimeWarp.Terminal >= 2.0.0-beta.8, while the central pins held 3.0.0-beta.12 and 2.0.0-beta.7. Raised TimeWarp.Amuru, TimeWarp.Amuru.Tools (kept aligned with Amuru), and TimeWarp.Terminal to those versions, all in Directory.Packages.props.
@@ -39,6 +43,14 @@ Bumps the dev-only TimeWarp.Nuru and TimeWarp.Nuru.DevCli pins from 4.0.0-beta.2
 - Smoke: `dotnet run --file tools/dev-cli/dev.cs -- self-install`, then `./bin/dev build`, then `dotnet run --file tests/i-builder.build.cs`.
 - Expect: self-install publishes with no NU1605 and no warnings; the build reports 0 warnings and 0 errors; the test file reports 3 passed. `grep -E 'Nuru|Amuru|Terminal|Jaribu' Directory.Packages.props` shows Nuru/DevCli 4.0.0-beta.26, Amuru/Amuru.Tools 3.0.0-beta.15, Terminal 2.0.0-beta.8, Jaribu 1.0.0-beta.23. CI runs the full test suite.
 
+### Review
+
+Round 1 (general, effort 1) was clean. There were zero bugs, suggestions or nits and zero open, fixed or wontfix findings. The dependency constraints and recorded validation cover the refresh. The audit changes are documented and merging does not publish a release.
+
+See [framework](review/review-framework.md), [merged review](review/round-1/merged.md) and [verdict](review/round-1/verdict.json).
+
 ## Session
 
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 10afd4c9-fe71-42b9-ab0b-5c4ef8659ba0, max-turns 500, Done — 2026-12-20T15:12:34Z
+- Review oracle (Codex, general, effort 1), session 01a29403-6a7a-7461-b231-1a284dcdccd9, with read-only search helper inspect. Round 1 reviewed d04e040761fe2171a2eb98f7153c13ce6580769a.
+- Review oracle: review by reviewer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 80), artifacts verdict.json — 2026-12-20T15:13:41Z
