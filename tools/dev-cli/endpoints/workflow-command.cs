@@ -6,7 +6,7 @@
 // Classify is PullRequestBuildClassifier (TimeWarp.Nuru.DevCli): on a pull
 // request that changes only declared non-build paths it prints its message
 // and the run exits 0 without building. Every other event builds. Repo
-// additions (readme.md, assets/logo.png) live in .timewarp/dev.jsonc
+// additions (readme.md, assets/logo.png) live in .tools/timewarp/dev-cli/dev.jsonc
 // pullRequestBuild, not here. Pack writes the
 // IsPackable set to artifacts/packages; workflow.yml uploads that directory as
 // the Packages-* artifact on a green master push.
