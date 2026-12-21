@@ -28,7 +28,7 @@ namespace INestedBuilder_
     {
       RobotBuilder parentRobotBuilder = new();
 
-      RobotBuilder returnedRobotBuilder = parentRobotBuilder.AddArm(arm => arm.WithLength(2).Done());
+      RobotBuilder returnedRobotBuilder = parentRobotBuilder.AddArm(nestedArmBuilder => nestedArmBuilder.WithLength(2).Done());
 
       returnedRobotBuilder.ShouldBeSameAs(parentRobotBuilder);
       await Task.CompletedTask;
@@ -37,8 +37,8 @@ namespace INestedBuilder_
     public static async Task Done_Should_PassBuiltChildToParent()
     {
       Robot robot = new RobotBuilder()
-        .AddArm(arm => arm.WithLength(2).Done())
-        .AddArm(arm => arm.WithLength(3).Done())
+        .AddArm(nestedArmBuilder => nestedArmBuilder.WithLength(2).Done())
+        .AddArm(nestedArmBuilder => nestedArmBuilder.WithLength(3).Done())
         .Build();
 
       robot.Arms.Count.ShouldBe(2);
@@ -61,10 +61,10 @@ namespace INestedBuilder_
       List<int> observedLengths = [];
 
       Robot robot = new RobotBuilder()
-        .AddArm(arm => arm.WithLength(5).Done())
-        .Also(builder => builder.AddArm(arm => arm.WithLength(7).Done()))
+        .AddArm(nestedArmBuilder => nestedArmBuilder.WithLength(5).Done())
+        .Also(robotBuilder => robotBuilder.AddArm(nestedArmBuilder => nestedArmBuilder.WithLength(7).Done()))
         .Build()
-        .Apply(built => observedLengths.AddRange(built.Arms.Select(a => a.Length)));
+        .Apply(builtRobot => observedLengths.AddRange(builtRobot.Arms.Select(arm => arm.Length)));
 
       robot.Arms.Count.ShouldBe(2);
       observedLengths.ShouldBe(new[] { 5, 7 });
