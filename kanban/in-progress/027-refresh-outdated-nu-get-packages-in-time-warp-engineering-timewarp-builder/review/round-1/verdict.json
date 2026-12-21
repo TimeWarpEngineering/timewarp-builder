@@ -1,0 +1,21 @@
+{
+  "round": 1,
+  "reviewer": {
+    "profile": "reviewer-grok",
+    "model": "grok-4.7"
+  },
+  "result": {
+    "summary": "Round 1 review of 4a49bd30d9fcf29681ead45051ce315d68b746ff is clean. The goal restatement matches the task. Directory.Packages.props moves the three named dev-only pins (TimeWarp.Terminal 2.0.0-beta.9, TimeWarp.Build.Tasks 2.0.1-beta.4, TimeWarp.SourceGenerators 1.0.0-beta.23). Build.Tasks and SourceGenerators stay PrivateAssets=all on the root Directory.Build.props, and Terminal stays on the dev CLI only. The twelve lambda renames match the type stems (NuruTelemetryOptions, IServiceCollection, PackableProject, ExpiredArtifactEncounter, NestedArmBuilder, RobotBuilder, Robot, Arm) and do not change behavior. The source package version bump to 2.1.0-beta.4 is the recorded ganda repo audit --fix for released-version, because tag v2.1.0-beta.3 already exists, and work.md records that as a spec correction. The implementer's Results cover build, dev-cli self-install, the edited Jaribu file, the other test runfiles, and the audit. Those gates were not re-run. No findings. Disposition clean is in work.md Results.",
+    "oracleResult": "Done",
+    "detail": "",
+    "headCommit": "4a49bd30d9fcf29681ead45051ce315d68b746ff",
+    "findings": [],
+    "axes": [
+      {
+        "axis": "general",
+        "prose": "Reviewed the branch product diff against the task and the goal restatement: the three TimeWarp pins in Directory.Packages.props, the TWA0023 lambda renames in the dev CLI and tests/i-nested-builder.done.cs, and the source package version. The restatement matches the task. Each renamed parameter ends with the stem of its real type, and the assertions are unchanged. PrivateAssets=all is unchanged for Build.Tasks and SourceGenerators, and TimeWarp.Terminal remains referenced only from tools/dev-cli. The version move to 2.1.0-beta.4 is the recorded released-version audit fix, with the original do-not-bump line kept as a spec correction. The Results record covers the build, self-install, the edited test, the other test runfiles, and the audit, so those gates were not re-run. No findings."
+      }
+    ],
+    "evidence": []
+  }
+}

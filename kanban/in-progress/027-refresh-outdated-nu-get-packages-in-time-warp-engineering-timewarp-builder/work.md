@@ -11,6 +11,10 @@
 - After the bump, build. Commit the bump, then for each new diagnostic id run `ganda repo fix <ID> --dry-run`; apply shipped code fixes with `ganda repo fix <ID>` and commit; hand-fix only ids with no code fix and leftover sites; hand-fix ids whose fix deletes text (TWA0053).
 - Edit Directory.Packages.props in this repo only.
 
+## Review
+
+- Round 1: Done
+
 ## Notes
 
 - `./bin/dev build` builds only `source/` and stayed clean after the bump. Rebuilding the dev CLI (`self-install`) and the test runfiles surfaced the tightened **TWA0023** (identifier must end with its type stem) from TimeWarp.SourceGenerators 1.0.0-beta.23: 4 sites in `tools/dev-cli/` and 8 in `tests/i-nested-builder.done.cs`.
@@ -35,6 +39,13 @@ Gates run:
 - Other test runfiles (`tests/i-builder.build.cs`, `tests/scope-extensions.{also,apply,let,run}.cs`) not edited; `dotnet build` on each was clean under the new analyzer. CI runs the full suite.
 - `ganda repo audit --fix` — passed, 45 passed, 0 failed, 0 warnings. It applied one fix (`released-version`: `<Version>` 2.1.0-beta.3 → 2.1.0-beta.4), committed with this change. With the version restored, `ganda repo audit` fails `released-version` (Error).
 
+### Review disposition
+
+- Round 1. Effort 1. Roster: general. Reviewer: Grok review oracle, 2026-12-22. Head `4a49bd30d9fcf29681ead45051ce315d68b746ff`.
+- Counts: bug 0 open / 0 fixed / 0 wontfix; suggestion 0; nit 0. No findings.
+- Disposition: clean. The goal restatement matches the task. No misread.
+- Paths: `review/review-framework.md` (host, before this round). The host writes `review/round-1/` from the review answer. A walk does not add `review/disposition.md`; the answer's disposition is clean.
+
 ## Spec corrections
 
 - Original: "Do not change <Version> in source/Directory.Build.props: the wave merges this task and does not release this repo."
@@ -43,3 +54,5 @@ Gates run:
 ## Session
 
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session c7e05890-a6c2-4e89-b43b-a0eb825e7a71, max-turns 500, Done — 2026-12-21T18:07:34Z
+- Review oracle: Grok 4.7, round 1, effort 1, roster general, clean, 2026-12-22. Turn cap 80.
+- Review oracle: review by reviewer-grok (grok, vendor xai, model grok-4.7, response model grok-4.7-build), session 01a299ca-104c-7581-90e1-d4aa428dd902, max-turns 80, artifacts verdict.json — 2026-12-21T18:11:58Z
