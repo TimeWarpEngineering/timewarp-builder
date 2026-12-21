@@ -13,6 +13,10 @@
 - Done when `.timewarp/dev.jsonc`, `.timewarp/ganda.jsonc`, `.timewarp/suppression-baseline.json`, `.timewarp/line-cap-baseline.json`, `.timewarp/source-comments-baseline.json`, `.timewarp/region-annotations-baseline.json` are all missing on the merged default branch.
 - Recheck first: test those conditions in the claimed worktree before changing anything.
 
+## Review
+
+- Round 1: Done
+
 ## Notes
 
 - Recheck first: `.timewarp/dev.jsonc`, `.timewarp/suppression-baseline.json` and `.timewarp/line-cap-baseline.json` were tracked, so the done conditions did not hold and the move went ahead.
@@ -21,6 +25,8 @@
 - `ganda repo audit --fix` left no tracked change; its only P6 warning (`vscode-window-icon`) is fixed in the gitignored `.vscode/settings.json`.
 
 ## Results
+
+Round 1 review disposition is clean. The three moves preserve blobs and modes. The two reference edits match revision 2. For Q6, the detailed line-cap probe requires failure above the inherited count. The recorded failure at 750 lines against 747 satisfies that check. The suppression probe also named its canonical baseline. Q10 and Q11 remain with the host and Flow 273.
 
 Moved this repository's TimeWarp DevCli config and Ganda audit baselines from `.timewarp/` to their vendor-qualified `.tools/timewarp/` paths, following the tools-timewarp-paths migration spec revision 2. `.timewarp/dev.jsonc` is now `.tools/timewarp/dev-cli/dev.jsonc`, and `.timewarp/suppression-baseline.json` and `.timewarp/line-cap-baseline.json` are now under `.tools/timewarp/ganda/audit/`. All three are 100% renames with unchanged bytes and mode, and no key, value or baseline entry changed. The two prose references to the old `dev.jsonc` path (`documentation/developer/guides/releasing.md` and a Design comment in `tools/dev-cli/endpoints/workflow-command.cs`) now name the canonical path. No package bump and no release.
 
@@ -80,3 +86,5 @@ Checks:
 ## Session
 
 - Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 5e87ec8e-e22c-4a90-b22e-a1d8f045708c, max-turns 500, Done — 2026-12-21T08:47:24Z
+- Round 1 general review by Codex with read-only search assistance, effort 1, uncapped. Reviewed `36aa5e299291192f539d0ea044951e4630f32c44` against the task, restatement, pinned specification and recorded gates.
+- Review oracle: review by reviewer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 80), artifacts verdict.json — 2026-12-21T08:48:41Z
