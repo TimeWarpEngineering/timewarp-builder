@@ -76,3 +76,7 @@ Checks:
 - Q9 n/a: no `ganda.jsonc`, no `worktree.onCreate`
 - Q10 host: see the walk's audit and attest step and the pull request checks
 - Q11 after merge: Flow 273 (the merge commit also changes `tools/dev-cli/endpoints/workflow-command.cs`, which the push filter `tools/**` matches)
+
+## Session
+
+- Implement oracle: implemented by implementer-claude (claude, vendor anthropic, model claude-opus-5-5, response model claude-opus-5-5), session 5e87ec8e-e22c-4a90-b22e-a1d8f045708c, max-turns 500, Done — 2026-12-21T08:47:24Z
