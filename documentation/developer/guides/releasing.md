@@ -11,7 +11,7 @@ pipeline promotes the package CI already built. It does not compile again.
 - **One package.** `TimeWarp.Builder` is the only `IsPackable` project under
   `source/`. It ships `net11.0` only. A project that must
   not ship sets `IsPackable=false`. Do not add a `<Version>` to a csproj.
-- **Feed:** nuget.org only. `.timewarp/dev.jsonc` leaves `checkVersionConfig.feeds`
+- **Feed:** nuget.org only. `.tools/timewarp/dev-cli/dev.jsonc` leaves `checkVersionConfig.feeds`
   unset, so `dev check-version` and `dev release` read nuget.org and do not
   call GitHub Packages.
 - **CI (push and pull request):** `dev workflow` runs
