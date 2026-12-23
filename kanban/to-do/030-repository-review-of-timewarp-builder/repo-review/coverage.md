@@ -28,3 +28,4 @@ One row per area. Boundary reviewers add their rows; areas already ruled out are
 | `assets/*.svg` (2 files) | docs | sampled | Checked for use only |
 | `dev release` in `TimeWarp.Nuru.DevCli` 4.0.0-beta.28 | docs | examined | Guards and target search read and compared with the release guide; not run |
 | Public pages the docs and package metadata link to | docs | sampled | Project site, package page and nuget.org page fetched; not every link followed |
+| Debug and Release packing order, test configuration, and the IDE0005 rule | synthesis | sampled | Small builds and two single-file test runs in scratch copies; the full pipeline was not run |

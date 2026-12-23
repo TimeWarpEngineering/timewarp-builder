@@ -1,10 +1,10 @@
 # Repository review state
 
-- Phase: synthesis
+- Phase: challenge
 - Status: active
-- Next action: write synthesis.md from the five boundary files (not started); then challenge round 1
+- Next action: challenge round 1: every `open` row in findings.md (42 findings), reading synthesis.md first; write challenge/round-1/<challenger>.md (not started). All findings were raised by claude-opus-5-6, so use a different model if one is available
 - Snapshot: 1a1eaf9f3 (see scope.md, Local change identity)
-- Updated: 2026-12-23 by claude-opus-5-6 / 5a730531-0af0-4a77-bc6c-eee170cc7e80
+- Updated: 2026-12-23 by claude-opus-5-6 / 2f4efcc4-d65a-44a4-a79c-4d371c2e5296
 
 ## Budgets
 | Budget | Limit | Used |
@@ -23,6 +23,7 @@
 - 2026-12-23 boundary dev-cli done, claude-opus-5-6 / 9f690214-1ec0-49b9-8a62-16466efa1cc0 -> boundaries/dev-cli/opus-9f690214.md, findings.md, coverage.md
 - 2026-12-23 boundary build-config done, claude-opus-5-6 / f00a0ffa-c1b3-43a6-8f88-c14069ca87b6 -> boundaries/build-config/opus-f00a0ffa.md, findings.md, coverage.md
 - 2026-12-23 boundary docs done, claude-opus-5-6 / 5a730531-0af0-4a77-bc6c-eee170cc7e80 -> boundaries/docs/opus-5a730531.md, findings.md, coverage.md
+- 2026-12-23 synthesis done, claude-opus-5-6 / 2f4efcc4-d65a-44a4-a79c-4d371c2e5296 -> synthesis.md, findings.md, coverage.md
 
 ## Failures
 - 2026-12-23 boundary release: `.gitignore:23` (`[Rr]elease/`) hides `boundaries/release/` from the launcher's commit; the output is in `boundaries/release-pipeline/` instead (slug and finding IDs unchanged)
