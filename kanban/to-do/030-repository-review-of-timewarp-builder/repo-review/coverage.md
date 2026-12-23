@@ -16,3 +16,7 @@ One row per area. Boundary reviewers add their rows; areas already ruled out are
 | CI run history, artifact list, and logs of runs 50846204494 and 51219333482 | release | sampled | Two logs read; the rest only listed |
 | Sibling repos' release pipelines | release | sampled | Text search across the org checkouts on this machine; Ramani's release and release-gate files compared line by line |
 | nuget.org trusted-publishing policy | release | unverified | Known only from `releasing.md`; the setting is on nuget.org |
+| `tools/dev-cli/**` except `workflow-command*.cs` (9 files) | dev-cli | examined | Read in full; the dev CLI was not built or run |
+| `dotnet run` caching and Jaribu tag filter | dev-cli | sampled | One test file run in a scratch copy of the snapshot, plus small scratch projects |
+| `TimeWarp.Nuru.DevCli` test, clean and self-install commands; Amuru and Nuru code the commands call | dev-cli | sampled | Read for the pinned versions, except Amuru's `format` and `run` builders, read at beta.18; `doctor`, `audit` and `benchmark` not read |
+| Sibling repos' `tools/dev-cli/` | dev-cli | sampled | File lists and text search; three props files read |
