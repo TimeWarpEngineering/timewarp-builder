@@ -1,15 +1,15 @@
 # Repository review state
 
-- Phase: boundary-review
+- Phase: synthesis
 - Status: active
-- Next action: review boundary `docs` (not started; scope.md, Boundaries); then synthesis
+- Next action: write synthesis.md from the five boundary files (not started); then challenge round 1
 - Snapshot: 1a1eaf9f3 (see scope.md, Local change identity)
-- Updated: 2026-12-23 by claude-opus-5-6 / f00a0ffa-c1b3-43a6-8f88-c14069ca87b6
+- Updated: 2026-12-23 by claude-opus-5-6 / 5a730531-0af0-4a77-bc6c-eee170cc7e80
 
 ## Budgets
 | Budget | Limit | Used |
 |--------|-------|------|
-| Boundary reviews | 6 | 4 |
+| Boundary reviews | 6 | 5 |
 | Files per boundary reviewer | 40 | - |
 | Challenge rounds | 2 | 0 |
 | Debate iterations each | 3 | 0 |
@@ -22,6 +22,7 @@
 - 2026-12-23 boundary release done, claude-opus-5-6 / 6a03de05-80e8-4171-bd01-13cc42b94b76 -> boundaries/release-pipeline/opus-6a03de05.md, findings.md, coverage.md
 - 2026-12-23 boundary dev-cli done, claude-opus-5-6 / 9f690214-1ec0-49b9-8a62-16466efa1cc0 -> boundaries/dev-cli/opus-9f690214.md, findings.md, coverage.md
 - 2026-12-23 boundary build-config done, claude-opus-5-6 / f00a0ffa-c1b3-43a6-8f88-c14069ca87b6 -> boundaries/build-config/opus-f00a0ffa.md, findings.md, coverage.md
+- 2026-12-23 boundary docs done, claude-opus-5-6 / 5a730531-0af0-4a77-bc6c-eee170cc7e80 -> boundaries/docs/opus-5a730531.md, findings.md, coverage.md
 
 ## Failures
 - 2026-12-23 boundary release: `.gitignore:23` (`[Rr]elease/`) hides `boundaries/release/` from the launcher's commit; the output is in `boundaries/release-pipeline/` instead (slug and finding IDs unchanged)

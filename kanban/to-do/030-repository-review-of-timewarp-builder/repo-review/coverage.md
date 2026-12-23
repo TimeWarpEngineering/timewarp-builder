@@ -24,3 +24,7 @@ One row per area. Boundary reviewers add their rows; areas already ruled out are
 | Analyzer rules in SDK 11.0.101 and the pinned analyzer packages | build-config | sampled | Versions and a few probe rules compared; full rule lists not compared |
 | ganda audit checks and sibling repos' copies of these files | build-config | sampled | Text search; five `global.json` files read |
 | `ganda hook` commands that `.githooks/` calls | build-config | skipped | Owned by timewarp-ganda |
+| `readme.md`, `AGENTS.md`, `glossary.md`, `license`, `documentation/**`, `skills/**`, `.agent/**`, `assets/logo.png` (10 files) | docs | examined | Read in full, except the last few lines of the Ubuntu guide, and compared with the code; readme examples were not compiled |
+| `assets/*.svg` (2 files) | docs | sampled | Checked for use only |
+| `dev release` in `TimeWarp.Nuru.DevCli` 4.0.0-beta.28 | docs | examined | Guards and target search read and compared with the release guide; not run |
+| Public pages the docs and package metadata link to | docs | sampled | Project site, package page and nuget.org page fetched; not every link followed |

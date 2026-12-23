@@ -9,3 +9,4 @@
 - Repository review, boundary `release`: claude-opus-5-6 / 6a03de05-80e8-4171-bd01-13cc42b94b76 (2026-12-23)
 - Repository review, boundary `dev-cli`: claude-opus-5-6 / 9f690214-1ec0-49b9-8a62-16466efa1cc0 (2026-12-23)
 - Repository review, boundary `build-config`: claude-opus-5-6 / f00a0ffa-c1b3-43a6-8f88-c14069ca87b6 (2026-12-23)
+- Repository review, boundary `docs`: claude-opus-5-6 / 5a730531-0af0-4a77-bc6c-eee170cc7e80 (2026-12-23)
