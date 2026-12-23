@@ -3,6 +3,7 @@
 - Implementation by Codex on 2026-12-23, uncapped.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-23T00:11:29Z
 - Resumed by Codex on 2026-12-23 under SDK 11.0.101.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-23T01:24:08Z
 
 ## Goal (implementer restatement)
 
