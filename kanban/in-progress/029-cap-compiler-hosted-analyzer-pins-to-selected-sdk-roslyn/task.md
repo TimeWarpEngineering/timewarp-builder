@@ -43,3 +43,11 @@ release.
 Task 028 is parked after its attempted CodeStyle 5.13.0 update failed with two CS9057 errors.
 This task creates the compatibility ceiling separately so task 028 can later be revised and
 resumed against the current master without a release-only version bump.
+
+## Resume note
+
+2026-12-23
+
+```text
+Resume after the operator-approved spec correction: the only configured ceiling is Microsoft.CodeAnalysis.CSharp.CodeStyle=sdk-roslyn; BannedApiAnalyzers 5.6.0 is latest and unimplicated. The reason comment names task 029. Continue validation/review through merge; keep task 028 parked and do not release.
+```
