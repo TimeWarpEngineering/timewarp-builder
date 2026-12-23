@@ -23,3 +23,11 @@ Edit Directory.Packages.props in this repo only.
 
 - Minted by ganda task wave run 20261223T000515Z-1aec6b
 - Wave plan: dev-only, no release
+
+## Resume note
+
+2026-12-23
+
+```text
+Resume task 028 from current master, including task 029's SDK-aware CodeStyle ceiling. Preserve all compatible package updates already made; restore Microsoft.CodeAnalysis.CSharp.CodeStyle from 5.13.0 to SDK-compatible 5.12.0, and confirm 5.13.0 is deferred. Apply only needed diagnostics/fixes; preserve audit --fix changes. Do not change the library version, make a release-only version bump, or launch a broader wave.
+```
