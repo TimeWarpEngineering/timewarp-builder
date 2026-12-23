@@ -2,6 +2,7 @@
 
 - Implementation by Codex on 2026-12-23, uncapped.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-23T00:11:29Z
+- Resumed by Codex on 2026-12-23 under SDK 11.0.101.
 
 ## Goal (implementer restatement)
 
@@ -21,23 +22,28 @@
 - Every outdated pin is dev-only. Bump them. Do not change <Version> in source/Directory.Build.props: the wave merges this task and does not release this repo.
 - After the bump, build. Commit the bump, then for each new diagnostic id run `ganda repo fix <ID> --dry-run`. When it applies a code fix the bumped analyzer package ships, run `ganda repo fix <ID>` and commit that diff. Hand-fix only the ids it reports with no code fix and the sites it leaves. Do not name an id whose fix deletes text (TWA0053 deletes every comment it reports); hand-fix those.
 - Edit Directory.Packages.props in this repo only.
+- Resume task 028 from current master, including task 029's SDK-aware CodeStyle ceiling.
+- Preserve all compatible package updates already made.
+- Restore Microsoft.CodeAnalysis.CSharp.CodeStyle from 5.13.0 to SDK-compatible 5.12.0, and confirm 5.13.0 is deferred.
+- Apply only needed diagnostics/fixes and preserve audit --fix changes.
+- Do not change the library version, make a release-only version bump, or launch a broader wave.
+
+## Notes
+
+The first attempt hit CS9057 because CodeStyle 5.13.0 requires a newer compiler. `ganda repo fix CS9057 --dry-run` found no code fix. The resume note resolves that blocker. The claim predates task 029, so its .editorconfig was restored from origin/master at a9e9cf2. The only product difference from that revision is nine central package updates.
 
 ## Results
 
-Updated all ten development package pins in Directory.Packages.props. The library version is unchanged. Both CodeStyle 5.13.0 assemblies require Roslyn 5.13.0.0, while .NET SDK 11.0.101 ships Roslyn 5.12.0.0. The requested pins cannot build together on this SDK.
+Updated nine development dependencies across the CLI, test tooling and Roslynator analyzers. CodeStyle stays at 5.12.0 to match the compiler in SDK 11.0.101. Task 029’s SDK ceiling defers 5.13.0. The library version is unchanged.
 
 ### How to validate
 
-- Smoke — Run `./bin/dev build` with an SDK that includes Roslyn 5.13 or later, then run `ganda repo audit --fix`.
-- Expect — Both analyzer assemblies load successfully, the build passes, and the audit reports no errors.
+- Smoke — Run `./bin/dev build`, `ganda nuget outdated --update --dry-run` and `ganda repo audit --fix` with SDK 11.0.101.
+- Expect — The build succeeds without CS9057, the package check selects CodeStyle 5.12.0 and defers 5.13.0, and the audit passes.
 
 ### Gate results
 
-- `./bin/dev build` failed with two CS9057 errors on SDK 11.0.101.
-- No targeted tests applied. Only central package pins changed.
-- `ganda repo audit --fix` passed 44 checks and failed verify-build. It made no changes.
-- `ganda repo fix CS9057 --dry-run` found no code fix and proposed zero file changes.
-
-## Blocked
-
-2026-12-23: Provide a compatible SDK with Roslyn 5.13 or later, or amend task 028 to retain CodeStyle 5.12.0.
+- `./bin/dev build` passed in Release with zero warnings and zero errors.
+- No targeted tests applied because no production code or test files changed.
+- `ganda nuget outdated --update --dry-run` reported all 15 pins current and explicitly deferred CodeStyle 5.13.0.
+- `ganda repo audit --fix` passed 44 checks with zero failures, zero warnings and no edits.
