@@ -1,10 +1,10 @@
 # Repository review state
 
-- Phase: disposition
+- Phase: recommendations
 - Status: active
-- Next action: disposition: one verdict per open finding (42), reading challenge/round-1/grok-01a2a2e5.md. Round 1 upheld every finding and raised no miss, so round 2 has nothing to cover. Prefer a session that neither raised these findings (claude-opus-5-6) nor wrote this challenge (grok-4.7 / 01a2a2e5-3412-7a82-a49c-96302d7e0e90). Any session may write it, and each row says so.
+- Next action: recommendations: write recommendations.md and proposed-architecture.md from the 41 Accept and Revise rows in disposition.md (33 Accept, 8 Revise; use the text under Revised findings). RR-core-03 is escalated with reason `human` and gets no task; a task that is only worth doing if the package stays lists it under Depends on. Then keep this phase, set Status to parked, and make Next action the owner question: keep TimeWarp.Builder as a shared package, or retire it? (disposition.md, Escalated)
 - Snapshot: 1a1eaf9f3 (see scope.md, Local change identity)
-- Updated: 2026-12-23 by grok-4.7 / 01a2a2e5-3412-7a82-a49c-96302d7e0e90
+- Updated: 2026-12-23 by claude-opus-5-6 / 17cae143-adc1-413b-b628-4978d5c6afd5
 
 ## Budgets
 | Budget | Limit | Used |
@@ -25,6 +25,7 @@
 - 2026-12-23 boundary docs done, claude-opus-5-6 / 5a730531-0af0-4a77-bc6c-eee170cc7e80 -> boundaries/docs/opus-5a730531.md, findings.md, coverage.md
 - 2026-12-23 synthesis done, claude-opus-5-6 / 2f4efcc4-d65a-44a4-a79c-4d371c2e5296 -> synthesis.md, findings.md, coverage.md
 - 2026-12-23 challenge round 1 done, grok-4.7 / 01a2a2e5-3412-7a82-a49c-96302d7e0e90 -> challenge/round-1/grok-01a2a2e5.md, findings.md
+- 2026-12-23 disposition done, claude-opus-5-6 / 17cae143-adc1-413b-b628-4978d5c6afd5 -> disposition.md, findings.md
 
 ## Failures
 - 2026-12-23 boundary release: `.gitignore:23` (`[Rr]elease/`) hides `boundaries/release/` from the launcher's commit; the output is in `boundaries/release-pipeline/` instead (slug and finding IDs unchanged)
