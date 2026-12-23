@@ -427,3 +427,7 @@ dotnet_diagnostic.IDE0290.severity = none
 dotnet_diagnostic.IDE1006.severity = none
 # TW0007 file-level usings (TimeWarp.SourceGenerators)
 dotnet_diagnostic.TW0007.filename = global-usings.cs
+
+[ganda.audit]
+# Task 029: CodeStyle built for newer Roslyn fails to load in the selected SDK (CS9057).
+package-pin-currency.ceiling = Microsoft.CodeAnalysis.CSharp.CodeStyle=sdk-roslyn

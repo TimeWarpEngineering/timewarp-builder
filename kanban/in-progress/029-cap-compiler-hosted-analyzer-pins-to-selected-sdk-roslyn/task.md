@@ -19,16 +19,20 @@ Preserve every existing `.editorconfig` setting. Use exact IDs in `[ganda.audit]
 package-pin-currency.ceiling = Microsoft.CodeAnalysis.CSharp.CodeStyle=sdk-roslyn
 ```
 
+Put a one-line `#` comment directly above the ceiling that gives the reason and names task 029.
+The audit-exception policy requires a reason and a task id on every `[ganda.audit]` exception.
+
 Do not change package versions or resume task 028 in this task. Do not launch a wave or publish a
 release.
 
 ## Checklist
 
-- [ ] Confirm the selected SDK/Roslyn and package IDs; explain why the exact ceiling matches CodeStyle but excludes BannedApiAnalyzers, NetAnalyzers, and Roslynator.
-- [ ] Add the exact SDK-aware ceilings without changing any other `.editorconfig` setting.
-- [ ] Verify audit, package update eligibility/deferred versions, and a one-repo wave dry-run against the changed configuration; use an isolated checkout if Ganda resolves a task worktree back to origin-home.
-- [ ] Build and run applicable tests under SDK 11.0.101; record that CS9057 is absent and preserve audit --fix changes.
-- [ ] Commit and publish this task only; leave package pins, task 028, releases, and broader waves untouched.
+- [x] Confirm the selected SDK/Roslyn and package IDs; explain why the exact ceiling matches CodeStyle but excludes BannedApiAnalyzers, NetAnalyzers, and Roslynator.
+- [x] Add the exact SDK-aware ceilings without changing any other `.editorconfig` setting.
+- [x] Add the one-line reason comment naming task 029 directly above the `[ganda.audit]` ceiling.
+- [x] Verify audit, package update eligibility/deferred versions, and a one-repo wave dry-run against the changed configuration; use an isolated checkout if Ganda resolves a task worktree back to origin-home.
+- [x] Build and run applicable tests under SDK 11.0.101; record that CS9057 is absent and preserve audit --fix changes.
+- [x] Commit and publish this task only; leave package pins, task 028, releases, and broader waves untouched.
 
 ## Session
 
