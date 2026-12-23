@@ -46,10 +46,6 @@ Limit Microsoft.CodeAnalysis.CSharp.CodeStyle updates to the Roslyn version ship
 - Disposition: `clean`. No `wontfix` and no escalation.
 - Files: `review/review-framework.md`, `review/round-1/merged.md`.
 
-## Parked
-
-2026-12-23 at verify: undeclared write of brief at verify: added ## Resume note. A walk writes work.md. A spec change is a notes claim or a resume note.
-
 ## Review
 
 - Round 1: Done
