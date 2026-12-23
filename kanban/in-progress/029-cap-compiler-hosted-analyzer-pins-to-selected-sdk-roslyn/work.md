@@ -39,4 +39,4 @@ Limit Microsoft.CodeAnalysis.CSharp.CodeStyle updates to the Roslyn version ship
 
 ## Parked
 
-2026-12-23 at implement: undeclared write of brief at implement: edited ## Description; edited ## Checklist. A walk writes work.md. A spec change is a notes claim or a resume note.
+2026-12-23 at verify: undeclared write of brief at verify: added ## Resume note. A walk writes work.md. A spec change is a notes claim or a resume note.
