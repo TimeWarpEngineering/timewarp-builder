@@ -20,3 +20,7 @@ One row per area. Boundary reviewers add their rows; areas already ruled out are
 | `dotnet run` caching and Jaribu tag filter | dev-cli | sampled | One test file run in a scratch copy of the snapshot, plus small scratch projects |
 | `TimeWarp.Nuru.DevCli` test, clean and self-install commands; Amuru and Nuru code the commands call | dev-cli | sampled | Read for the pinned versions, except Amuru's `format` and `run` builders, read at beta.18; `doctor`, `audit` and `benchmark` not read |
 | Sibling repos' `tools/dev-cli/` | dev-cli | sampled | File lists and text search; three props files read |
+| Build and repo config: root props files, `msbuild/`, `.slnx`, `.editorconfig`, `BannedSymbols.txt`, `.config/`, `.gitignore`, `.envrc`, `.githooks/`, `.vscode/`, `.tools/timewarp/ganda/` (18 files) | build-config | examined | Read in full; settings tested with small builds of scratch copies, not in the checkout |
+| Analyzer rules in SDK 11.0.101 and the pinned analyzer packages | build-config | sampled | Versions and a few probe rules compared; full rule lists not compared |
+| ganda audit checks and sibling repos' copies of these files | build-config | sampled | Text search; five `global.json` files read |
+| `ganda hook` commands that `.githooks/` calls | build-config | skipped | Owned by timewarp-ganda |
