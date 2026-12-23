@@ -4,6 +4,7 @@
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-23T00:11:29Z
 - Resumed by Codex on 2026-12-23 under SDK 11.0.101.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-23T01:24:08Z
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 78565dcd-454e-44fb-84c1-88d80469b25e, max-turns 80, artifacts verdict.json — 2026-12-23T01:25:30Z
 
 ## Goal (implementer restatement)
 
@@ -28,6 +29,10 @@
 - Restore Microsoft.CodeAnalysis.CSharp.CodeStyle from 5.13.0 to SDK-compatible 5.12.0, and confirm 5.13.0 is deferred.
 - Apply only needed diagnostics/fixes and preserve audit --fix changes.
 - Do not change the library version, make a release-only version bump, or launch a broader wave.
+
+## Review
+
+- Round 1: Blocked — open M1
 
 ## Notes
 
