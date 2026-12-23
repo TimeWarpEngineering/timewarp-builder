@@ -13,6 +13,7 @@ Configure an SDK-aware upper limit for compiler-hosted Roslyn analyzer pins in t
 2026-12-23 — Implement task 029 in the claimed worktree.
 
 The selected SDK (`dotnet --version` 11.0.101) reports 5.12.0 via its Roslyn/bincore/csc.dll -version. Task 028's CS9057 named only the CodeStyle 5.13 assemblies. BannedApiAnalyzers 5.6.0 is current and unaffected. NetAnalyzers follows the SDK's 11.x line (11.0.101), and the three Roslynator packages use their own versions. The exact package ID leaves all other analyzers outside the ceiling.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-23T01:09:00Z
 
 ## Results
 
@@ -34,3 +35,7 @@ Limit Microsoft.CodeAnalysis.CSharp.CodeStyle updates to the Roslyn version ship
 - `ganda nuget outdated --update --dry-run` selected 5.12.0, deferred 5.13.0 and offered Roslynator 5.1.0 for all three 5.0.1 pins.
 - `ganda task wave --reposet builder029 --dry-run --verbose` resolved the claim to origin-home initially (10 updates including CodeStyle). The isolated checkout selected 5.12.0, deferred 5.13.0 and planned nine dev-only updates with zero releases. No wave launched.
 - `ganda repo audit --fix` passed all 44 checks with zero warnings and no file changes.
+
+## Parked
+
+2026-12-23 at implement: undeclared write of brief at implement: edited ## Description; edited ## Checklist. A walk writes work.md. A spec change is a notes claim or a resume note.
