@@ -33,6 +33,7 @@
 ## Review
 
 - Round 1: Blocked — open M1
+- M1 follow-up — Rebuilt the CLI and verified all six Jaribu consumers. The CLI exposes no test files parameter, so the fix pass ran each file sequentially. CI runs `./bin/dev test`.
 
 ## Notes
 
@@ -44,12 +45,18 @@ Updated nine development dependencies across the CLI, test tooling and Roslynato
 
 ### How to validate
 
-- Smoke — Run `./bin/dev build`, `ganda nuget outdated --update --dry-run` and `ganda repo audit --fix` with SDK 11.0.101.
-- Expect — The build succeeds without CS9057, the package check selects CodeStyle 5.12.0 and defers 5.13.0, and the audit passes.
+- Smoke — With SDK 11.0.101, run `dotnet run --file tools/dev-cli/dev.cs -- self-install` and `./bin/dev build`. Run the six `dotnet run --file` commands below in order, then `ganda nuget outdated --update --dry-run` and `ganda repo audit --fix`.
+- Expect — The CLI installs, the build succeeds without CS9057, all 21 tests pass, the package check selects CodeStyle 5.12.0 and defers 5.13.0, and the audit passes.
 
 ### Gate results
 
 - `./bin/dev build` passed in Release with zero warnings and zero errors.
-- No targeted tests applied because no production code or test files changed.
+- `dotnet run --file tools/dev-cli/dev.cs -- self-install` published and installed the CLI with Nuru and Nuru.DevCli beta.28, Amuru and Amuru.Tools beta.17, and Terminal beta.10.
+- `dotnet run --file tests/i-builder.build.cs` passed 3/3.
+- `dotnet run --file tests/i-nested-builder.done.cs` passed 4/4.
+- `dotnet run --file tests/scope-extensions.also.cs` passed 4/4.
+- `dotnet run --file tests/scope-extensions.apply.cs` passed 3/3.
+- `dotnet run --file tests/scope-extensions.let.cs` passed 4/4.
+- `dotnet run --file tests/scope-extensions.run.cs` passed 3/3.
 - `ganda nuget outdated --update --dry-run` reported all 15 pins current and explicitly deferred CodeStyle 5.13.0.
 - `ganda repo audit --fix` passed 44 checks with zero failures, zero warnings and no edits.
