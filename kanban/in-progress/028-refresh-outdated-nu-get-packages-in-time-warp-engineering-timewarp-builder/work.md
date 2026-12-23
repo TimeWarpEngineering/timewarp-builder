@@ -1,6 +1,7 @@
 ## Session
 
 - Implementation by Codex on 2026-12-23, uncapped.
+- Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Blocked — 2026-12-23T00:11:29Z
 
 ## Goal (implementer restatement)
 
@@ -36,3 +37,7 @@ Updated all ten development package pins in Directory.Packages.props. The librar
 - No targeted tests applied. Only central package pins changed.
 - `ganda repo audit --fix` passed 44 checks and failed verify-build. It made no changes.
 - `ganda repo fix CS9057 --dry-run` found no code fix and proposed zero file changes.
+
+## Blocked
+
+2026-12-23: Provide a compatible SDK with Roslyn 5.13 or later, or amend task 028 to retain CodeStyle 5.12.0.
