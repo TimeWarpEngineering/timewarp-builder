@@ -1,6 +1,7 @@
 ## Notes
 
 - Repository review state: `repo-review/state.md`
+- Repository review tasks (proposal) and the open owner question: `repo-review/recommendations.md`
 
 ## Session
 
@@ -13,3 +14,4 @@
 - Repository review, synthesis: claude-opus-5-6 / 2f4efcc4-d65a-44a4-a79c-4d371c2e5296 (2026-12-23)
 - Repository review, challenge round 1: grok-4.7 / 01a2a2e5-3412-7a82-a49c-96302d7e0e90 (2026-12-23)
 - Repository review, disposition: claude-opus-5-6 / 17cae143-adc1-413b-b628-4978d5c6afd5 (2026-12-23)
+- Repository review, recommendations: claude-opus-5-6 / 291f704a-8b95-4f71-9d28-92e1314a0005 (2026-12-23)
