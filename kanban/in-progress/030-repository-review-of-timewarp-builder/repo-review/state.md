@@ -1,5 +1,53 @@
 # Repository review state
 
+- Decisions: unknown
+- Verification: complete
+- Coverage: partial (see coverage.md)
+- Delivery: partial
+- Correction not confirmed: 0
+- Not double-checked: 0
+- Verified RR-x-02 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-x-02
+- Verified RR-x-01 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-x-01
+- Verified RR-docs-06 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-docs-06
+- Verified RR-docs-05 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-docs-05
+- Verified RR-docs-03 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-docs-03
+- Verified RR-docs-02 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-docs-02
+- Verified RR-docs-01 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-docs-01
+- Verified RR-build-config-08 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-build-config-08
+- Verified RR-build-config-07 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-build-config-07
+- Verified RR-build-config-06 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-build-config-06
+- Verified RR-build-config-04 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-build-config-04
+- Verified RR-build-config-03 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-build-config-03
+- Verified RR-build-config-02 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-build-config-02
+- Verified RR-build-config-01 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-build-config-01
+- Verified RR-dev-cli-10 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-dev-cli-10
+- Verified RR-dev-cli-09 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-dev-cli-09
+- Verified RR-dev-cli-08 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-dev-cli-08
+- Verified RR-dev-cli-07 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-dev-cli-07
+- Verified RR-dev-cli-06 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-dev-cli-06
+- Verified RR-dev-cli-05 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-dev-cli-05
+- Verified RR-dev-cli-04 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-dev-cli-04
+- Verified RR-dev-cli-03 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-dev-cli-03
+- Verified RR-dev-cli-02 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-dev-cli-02
+- Verified RR-dev-cli-01 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-dev-cli-01
+- Verified RR-release-10 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-release-10
+- Verified RR-release-09 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-release-09
+- Verified RR-release-08 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-release-08
+- Verified RR-release-07 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-release-07
+- Verified RR-release-06 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-release-06
+- Verified RR-release-05 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-release-05
+- Verified RR-release-04 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-release-04
+- Verified RR-release-03 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-release-03
+- Verified RR-release-02 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-release-02
+- Verified RR-release-01 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-release-01
+- Verified RR-core-08 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-08
+- Verified RR-core-07 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-07
+- Verified RR-core-06 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-06
+- Verified RR-core-05 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-05
+- Verified RR-core-04 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-04
+- Verified RR-core-03 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-03
+- Verified RR-core-02 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-02
+- Verified RR-core-01 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-01
 - Phase: recommendations
 - Status: parked
 - Next action: owner question (RR-core-03, reason `human`): keep TimeWarp.Builder as a shared package, or retire it? The facts and a recommendation (retire, unless a planned use needs the types) are in disposition.md, Escalated; what each answer means for the tasks is in recommendations.md, Decide first. Once the owner answers, record the outcome under RR-core-03 in disposition.md, update its findings.md row, and set Phase to complete and Status to active.
