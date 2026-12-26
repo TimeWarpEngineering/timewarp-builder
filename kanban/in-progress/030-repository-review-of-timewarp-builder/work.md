@@ -35,7 +35,7 @@ is released, and releasing is a separate request.
 
 Recommendations: T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18
 
-Answer:
+Answer: No. `TimeWarp.Builder` is retired. Nuru, Ramani and Terminal drop it, and then this repository is archived. (suggested answer, taken on Steven's request of 2026-12-26)
 
 ## Blocked
 
