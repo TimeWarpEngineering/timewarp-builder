@@ -16,6 +16,27 @@
 - Repository review, disposition: claude-opus-5-6 / 17cae143-adc1-413b-b628-4978d5c6afd5 (2026-12-23)
 - Repository review, recommendations: claude-opus-5-6 / 291f704a-8b95-4f71-9d28-92e1314a0005 (2026-12-23)
 
-## Review running
+## Owner questions
 
-twe-002
+### Owner question
+
+**Should `TimeWarp.Builder` stay as a shared package?** (RR-core-03; the facts are in `disposition.md`, Escalated.)
+Disposition recommends retiring it, unless a planned use needs the interfaces as types. The table writes "Keep" under
+Depends on for every task that is only worth doing if the package stays.
+
+| Answer | What to do |
+|--------|------------|
+| Keep | All 18 tasks. Record the reason in the Design region of `i-builder.cs`; that edit fits in T2. |
+| Retire | T1, T13, T14, T17 and T18. Drop the other 13, open task 023 and backlog task 005. The retirement itself needs its own tasks in Nuru, Terminal, Ramani and here, which this file does not list. |
+| Not decided yet | T1, T13, T14, T17 and T18 can start now. |
+
+**T1 should not wait.** The three published 2.1.0 betas contain Debug builds. The fix reaches users only when a new version
+is released, and releasing is a separate request.
+
+Recommendations: T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18
+
+Answer:
+
+## Blocked
+
+waiting on Steven: 18 recommendations to decide
