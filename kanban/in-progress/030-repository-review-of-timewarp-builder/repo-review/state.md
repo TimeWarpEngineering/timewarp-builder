@@ -1,6 +1,7 @@
 # Repository review state
 
-- Decisions: unknown
+- Verification gaps: none
+- Decisions: owner question (RR-core-03, reason `human`): keep TimeWarp.Builder as a shared package, or retire it? The facts and a recommendation (retire, unless a planned use needs the types) are in disposition.md, Escalated; what each answer means for the tasks is in recommendations.md, Decide first. Once the owner answers, record the outcome under RR-core-03 in disposition.md, update its findings.md row, and set Phase to complete and Status to active.
 - Verification: complete
 - Coverage: partial (see coverage.md)
 - Delivery: partial
@@ -48,9 +49,9 @@
 - Verified RR-core-03 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-03
 - Verified RR-core-02 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-02
 - Verified RR-core-01 round 1: Uphold grok-4.7 challenge/round-1/grok-01a2a2e5.md#RR-core-01
-- Phase: recommendations
-- Status: parked
-- Next action: owner question (RR-core-03, reason `human`): keep TimeWarp.Builder as a shared package, or retire it? The facts and a recommendation (retire, unless a planned use needs the types) are in disposition.md, Escalated; what each answer means for the tasks is in recommendations.md, Decide first. Once the owner answers, record the outcome under RR-core-03 in disposition.md, update its findings.md row, and set Phase to complete and Status to active.
+- Phase: complete
+- Status: active
+- Next action: none
 - Snapshot: 1a1eaf9f3 (see scope.md, Local change identity)
 - Updated: 2026-12-23 by claude-opus-5-6 / 291f704a-8b95-4f71-9d28-92e1314a0005
 
