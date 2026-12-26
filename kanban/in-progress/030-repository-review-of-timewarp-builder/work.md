@@ -39,4 +39,4 @@ Answer: No. `TimeWarp.Builder` is retired. Nuru, Ramani and Terminal drop it, an
 
 ## Blocked
 
-waiting on Steven: 18 recommendations to decide
+waiting on Steven: decisions recorded, ready to close
