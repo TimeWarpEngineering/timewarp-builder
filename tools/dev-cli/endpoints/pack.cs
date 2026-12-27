@@ -34,7 +34,7 @@ internal sealed class PackCommand : ICommand<Unit>
 
       string projectPath = Path.Combine(repoRoot, "source", "timewarp-builder", "timewarp-builder.csproj");
       string outputPath = Path.Combine(repoRoot, "artifacts", "packages");
-      string verbosity = command.Verbose ? "normal" : "minimal";
+      Verbosity verbosity = command.Verbose ? Verbosity.Normal : Verbosity.Minimal;
 
       Terminal.WriteLine("Creating NuGet packages for TimeWarp.Builder...");
       Terminal.WriteLine($"Configuration: {command.Config}");

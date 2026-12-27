@@ -33,7 +33,7 @@ internal sealed class BuildCommand : ICommand<Unit>
       }
 
       string projectPath = Path.Combine(repoRoot, "source", "timewarp-builder", "timewarp-builder.csproj");
-      string verbosity = command.Verbose ? "normal" : "minimal";
+      Verbosity verbosity = command.Verbose ? Verbosity.Normal : Verbosity.Minimal;
 
       Terminal.WriteLine("Building TimeWarp.Builder...");
       Terminal.WriteLine($"Configuration: {command.Config}");
