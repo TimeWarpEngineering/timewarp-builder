@@ -125,7 +125,7 @@ internal sealed class TestCommand : ICommand<Unit>
     private static Task<int> RunTestFileAsync(string testFile, string? filter)
     {
       DotNetRunBuilder dotNetRunBuilder = DotNet.Run()
-        .WithFile(testFile)
+        .WithTarget(RunTarget.File(testFile))
         .WithNoValidation();
 
       if (filter is not null)

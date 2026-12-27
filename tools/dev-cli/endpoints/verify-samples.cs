@@ -49,7 +49,7 @@ internal sealed class VerifySamplesCommand : ICommand<Unit>
         int exitCode = await DotNet.Build()
           .WithProject(sampleFile)
           .WithConfiguration("Release")
-          .WithVerbosity("minimal")
+          .WithVerbosity(Verbosity.Minimal)
           .RunAsync();
 
         if (exitCode != 0)

@@ -18,3 +18,14 @@ Outdated:
 Every outdated pin is dev-only. Bump them. Do not change <Version> in source/Directory.Build.props: the wave merges this task and does not release this repo.
 After the bump, build. Commit the bump, then for each new diagnostic id run `ganda repo fix <ID> --dry-run`. When it applies a code fix the bumped analyzer package ships, run `ganda repo fix <ID>` and commit that diff. Hand-fix only the ids it reports with no code fix and the sites it leaves. Do not name an id whose fix deletes text (TWA0053 deletes every comment it reports); hand-fix those.
 Edit Directory.Packages.props in this repo only.
+
+## Results
+
+Updated eight development-only TimeWarp dependencies in Directory.Packages.props. Adapted six dev CLI calls to Amuru's typed verbosity, runfile target and numeric workflow run ID. The library version remains 2.1.0-beta.4.
+
+### How to validate
+
+- Smoke with `dotnet run --file tools/dev-cli/dev.cs -- self-install`. Expect a successful CLI publish. The first attempt exposed CS1503 and CS1061. Both `ganda repo fix CS1503 --dry-run` and `ganda repo fix CS1061 --dry-run` proposed zero edits. Self-install passed after the manual API changes.
+- `./bin/dev build` passed after the bump and again with the rebuilt CLI. Expect a Release build with zero warnings and zero errors.
+- `dotnet run --file tests/i-builder.build.cs` passed all three cases. Expect three passes with Jaribu beta.27. The test command has no files parameter and no tests reference the changed CLI handlers. CI runs the full suite.
+- `ganda repo audit --fix` passed 46 checks with no failures. Warnings cover the package project URL (HTTP 404), pull request OIDC scope and one unmatched path.
