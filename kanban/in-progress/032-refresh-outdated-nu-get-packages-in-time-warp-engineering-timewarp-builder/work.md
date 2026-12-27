@@ -2,6 +2,8 @@
 
 - Implementation by Codex on 2026-12-28 for wave 20261227T201055Z-924303.
 - Implement oracle: implemented by implementer-codex (codex, vendor openai, model gpt-6.3-astra), session not reported, max-turns uncapped (no --max-turns flag; bound 500), Done — 2026-12-27T20:32:36Z
+- Review oracle: round 1, effort 1, roster general (Claude Opus 5.6), Done, 2026-12-28.
+- Review oracle: review by reviewer-claude (claude, vendor anthropic, model claude-opus-5-6, response model claude-opus-5-6), session 59e4c4f0-db45-4bfd-9049-40f027e2e994, max-turns 80, artifacts verdict.json, disposition.md — 2026-12-27T20:34:58Z
 
 ## Goal (implementer restatement)
 
@@ -30,3 +32,15 @@ Updated eight development-only TimeWarp dependencies in Directory.Packages.props
 - `./bin/dev build` passed after the bump and again with the rebuilt CLI. Expect a Release build with zero warnings and zero errors.
 - `dotnet run --file tests/i-builder.build.cs` passed all three cases. Expect three passes with Jaribu beta.27. The test command has no files parameter and no tests reference the changed CLI handlers. CI runs the full suite.
 - `ganda repo audit --fix` passed 46 checks with no failures. Warnings cover the package project URL (HTTP 404), pull request OIDC scope and one unmatched path.
+
+### Review disposition
+
+- Round 1, effort 1, roster `general`, reviewed at 7a8fc08. Disposition: `accepted-exceptions`, 0 open.
+- Final counts: bug 0, suggestion 0, nit 1 (`wontfix`).
+- M1 (nit, wontfix): `global using System.Globalization;` in `tools/dev-cli/global-usings.cs:7` has no remaining user after the typed `Download(long)` call. It has no build or runtime effect, so it does not hold the wave.
+- The diff also carries the `ganda repo audit --fix` baseline change in `BannedSymbols.txt` (skill name `amuru` to `tw-amuru`).
+- Trail: `review/review-framework.md`, `review/round-1/`, `review/disposition.md`.
+
+## Review
+
+- Round 1: Done
